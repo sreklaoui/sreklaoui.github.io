@@ -207,17 +207,6 @@ def build_story(data):
     story += section("Profile")
     story += [Paragraph(esc(data["summary"]), S["summary"]), Spacer(1, 7)]
 
-    story += section("Selected AI Work")
-    for project in data["projects"]:
-        story.append(KeepTogether([
-            Paragraph(
-                f'•&nbsp;&nbsp;<font name="{SANS_B}" color="#24334d">{esc(project["name"])}</font> '
-                f'&#8212; {esc(project["description"])} '
-                f'<font name="{SANS_I}" color="#6b7890" size="7.7">{esc(project["tech"])}</font>',
-                S["proj"]),
-        ]))
-    story.append(Spacer(1, 3))
-
     story += section("Experience")
     for job in data["experience"]:
         # Keep the company header glued to the first role and its first bullet, then let the
@@ -235,6 +224,17 @@ def build_story(data):
         story.append(KeepTogether(head))
         story.extend(tail)
         story.append(Spacer(1, 6))
+
+    story += section("Own Products & Projects")
+    for project in data["projects"]:
+        story.append(KeepTogether([
+            Paragraph(
+                f'•&nbsp;&nbsp;<font name="{SANS_B}" color="#24334d">{esc(project["name"])}</font> '
+                f'&#8212; {esc(project["description"])} '
+                f'<font name="{SANS_I}" color="#6b7890" size="7.7">{esc(project["tech"])}</font>',
+                S["proj"]),
+        ]))
+    story.append(Spacer(1, 3))
 
     story += section("Skills")
     for group, items in data["skills"].items():
@@ -258,7 +258,7 @@ def build_story(data):
 
 
 def main():
-    data = json.loads((ROOT / "cv.json").read_text())
+    data = json.loads((ROOT / "cv.json").read_text(encoding="utf-8"))
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     doc = BaseDocTemplate(

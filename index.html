@@ -477,8 +477,8 @@
             <a href="#top" class="nav-brand">Said Reklaoui</a>
             <ul class="nav-links">
                 <li><a href="#profile">Profile</a></li>
-                <li><a href="#work">Selected work</a></li>
                 <li><a href="#experience">Experience</a></li>
+                <li><a href="#work">Own products</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="blog/">Writing</a></li>
@@ -586,143 +586,8 @@
             </div>
         </section>
 
-        <!-- ================= Selected work ================= -->
-        <section class="section section-alt" id="work">
-            <div class="wrap">
-                <div class="section-head reveal">
-                    <span class="section-label">Selected AI work</span>
-                    <h2>Systems where AI does real work</h2>
-                    <p>Three of these are my own products, built after hours and built with coding agents. The rest is day-job work. In all of them the model is one piece, and the engineering around it is what makes it work.</p>
-                </div>
-                <div class="work-grid">
-                    <article class="work-card reveal">
-                        <span class="work-kicker">My own product &middot; AI code review</span>
-                        <h3>CodeGuard</h3>
-                        <p>Reviews pull requests against your team's own rules, written in plain prose, not a generic linter's. Each repo picks what gets checked and how loud CodeGuard is allowed to be on the PR.</p>
-                        <ul class="work-points">
-                            <li>Specialised agents run in parallel over structured code context, then a verification pass drops what doesn't hold up</li>
-                            <li>I served the models myself first: Qwen3-Coder 30B &rarr; Qwen3.6-35B MoE in FP8, vLLM on RunPod serverless GPUs, behind an async job API</li>
-                            <li>Ollama &rarr; vLLM took throughput from 78 to 226 tok/s at 5 concurrent reviews. 128k context on a 96 GB GPU, and the image cut from 164 GB to 40 GB for faster cold starts</li>
-                            <li>A golden-corpus bench measures recall and precision. The cost per review it measured is what later moved inference to hosted models behind a price-routed gateway</li>
-                            <li>How AI fits in the building: written with coding agents, 670+ commits and 1,700+ tests that run in under a minute</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">vLLM</span>
-                            <span class="tag">GPU Inference</span>
-                            <span class="tag">Qwen</span>
-                            <span class="tag">AI Agents</span>
-                            <span class="tag">Evaluation</span>
-                            <span class="tag">Python</span>
-                        </div>
-                    </article>
-
-                    <article class="work-card reveal">
-                        <span class="work-kicker">My own product &middot; sim-racing telemetry</span>
-                        <h3>RaceIQ Live</h3>
-                        <p>A live overlay and post-session analysis for iRacing. iRacing only gives you the delta against your own best lap. RaceIQ lets you say &ldquo;show me where this driver is faster than me&rdquo;.</p>
-                        <ul class="work-points">
-                            <li>Turns 60 Hz telemetry from every car into laps, sectors and a continuous distance &rarr; time delta, against any reference lap you pick</li>
-                            <li>Lap times match iRacing's own within 2 ms. Tests replay real recorded sessions, not mocks</li>
-                            <li>A scheduled agent reviews every new recording on its own: replays it, lists what looks wrong, opens the issue and the fix</li>
-                            <li>Next up is Coach, an AI agent that reads your telemetry and tells you which corners cost you time</li>
-                            <li>How AI fits in the building: ~200 commits in three weeks with coding agents, kept honest by architecture rules a test enforces and real data as the test suite</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Telemetry</span>
-                            <span class="tag">AI Agents</span>
-                            <span class="tag">Tauri</span>
-                            <span class="tag">GitHub Actions</span>
-                        </div>
-                    </article>
-
-                    <article class="work-card reveal">
-                        <span class="work-kicker">My own product &middot; meeting copilot</span>
-                        <h3>Sotto</h3>
-                        <p>A desktop app that transcribes your meetings live, suggests what to answer and files each one with notes. It started life as Copiloto.</p>
-                        <ul class="work-points">
-                            <li>Speech runs locally with Whisper, ~0.4 s per chunk on GPU</li>
-                            <li>A small local model decides in ~0.2 s whether someone actually asked you something. Only then does a bigger model write the answer, so you pay when it matters</li>
-                            <li>Semantic search over past meetings: &ldquo;continuous integration&rdquo; finds the meeting where people said &ldquo;CI&rdquo;</li>
-                            <li>MCP both ways: a client with OAuth 2.1 to Gmail, Slack, Linear and more, asking before any write, and its own MCP server so Claude can query your meetings</li>
-                            <li>How AI fits in the building: built with coding agents, with Linux, Windows and macOS builds smoke-tested in CI</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">Whisper</span>
-                            <span class="tag">Local LLMs</span>
-                            <span class="tag">MCP</span>
-                            <span class="tag">Embeddings</span>
-                            <span class="tag">Python</span>
-                        </div>
-                    </article>
-
-                    <article class="work-card reveal">
-                        <span class="work-kicker">Day job &middot; LLMs in production</span>
-                        <h3>Activity Generator Service</h3>
-                        <p>Generates learning activities for an education platform: written by an LLM from a topic or a source document, or pulled out of a printed PDF and converted.</p>
-                        <ul class="work-points">
-                            <li>Two generation flows over one batch, processed through queues with progress, cancellation and retries</li>
-                            <li>A versioned prompt catalogue per activity template and cognitive phase, producing schema-validated output</li>
-                            <li>Multimodal PDF handling: page-range planning and chunking</li>
-                            <li>Cost estimated per batch, pricing policies per model, and tracing on every LLM call</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">LLMs</span>
-                            <span class="tag">Structured Outputs</span>
-                            <span class="tag">Prompt Engineering</span>
-                            <span class="tag">Evaluation</span>
-                            <span class="tag">LangChain</span>
-                            <span class="tag">LangGraph</span>
-                        </div>
-                    </article>
-
-                    <article class="work-card reveal">
-                        <span class="work-kicker">Retrieval-augmented generation</span>
-                        <h3>RAG FAQ Agent with Vertex AI</h3>
-                        <p>An intelligent FAQ system that combines semantic search over a knowledge base with natural language generation.</p>
-                        <ul class="work-points">
-                            <li>Retrieves relevant passages from indexed documents</li>
-                            <li>Generates coherent, context-aware answers with Vertex AI</li>
-                            <li>Grounds every answer in real data to reduce hallucinations</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Vertex AI</span>
-                            <span class="tag">LangChain</span>
-                            <span class="tag">Vector Search</span>
-                        </div>
-                        <a class="work-link" href="https://github.com/sreklaoui/portfolio/tree/master/rag-faq-agent-vertex-ai" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg>
-                            View on GitHub
-                        </a>
-                    </article>
-
-                    <article class="work-card reveal">
-                        <span class="work-kicker">Conversational AI</span>
-                        <h3>RAG LLM CV &mdash; Conversational Assistant</h3>
-                        <p>A conversational assistant that turns a static CV into an interactive experience answerable in natural language.</p>
-                        <ul class="work-points">
-                            <li>Answers specific questions about skills, experience and projects</li>
-                            <li>Adds context that does not fit in a traditional CV</li>
-                            <li>Uses embeddings and vector search behind a Streamlit chat interface</li>
-                        </ul>
-                        <div class="tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">LangChain</span>
-                            <span class="tag">Streamlit</span>
-                            <span class="tag">Vertex AI</span>
-                        </div>
-                        <a class="work-link" href="https://github.com/sreklaoui/rag-llm-cv" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg>
-                            View on GitHub
-                        </a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <!-- ================= Experience ================= -->
-        <section class="section" id="experience">
+        <section class="section section-alt" id="experience">
             <div class="wrap">
                 <div class="section-head reveal">
                     <span class="section-label">Experience</span>
@@ -865,6 +730,138 @@
             </div>
         </section>
 
+        <!-- ================= Own products & projects ================= -->
+        <section class="section" id="work">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="section-label">Own products &amp; projects</span>
+                    <h2>Systems where AI does real work</h2>
+                    <p>The first three are my own products, built after hours and built with coding agents. The rest are smaller projects: two on GitHub and one from my Master&rsquo;s in AI. In all of them the model is one piece, and the engineering around it is what makes it work.</p>
+                </div>
+                <div class="work-grid">
+                    <article class="work-card reveal">
+                        <span class="work-kicker">My own product &middot; AI code review</span>
+                        <h3>CodeGuard</h3>
+                        <p>Reviews pull requests against your team's own rules, written in plain prose, not a generic linter's. Each repo picks what gets checked and how loud CodeGuard is allowed to be on the PR.</p>
+                        <ul class="work-points">
+                            <li>Specialised agents run in parallel over structured code context, then a verification pass drops what doesn't hold up</li>
+                            <li>I served the models myself first: Qwen3-Coder 30B &rarr; Qwen3.6-35B MoE in FP8, vLLM on RunPod serverless GPUs, behind an async job API</li>
+                            <li>Ollama &rarr; vLLM took throughput from 78 to 226 tok/s at 5 concurrent reviews. 128k context on a 96 GB GPU, and the image cut from 164 GB to 40 GB for faster cold starts</li>
+                            <li>A golden-corpus bench measures recall and precision. The cost per review it measured is what later moved inference to hosted models behind a price-routed gateway</li>
+                            <li>How AI fits in the building: written with coding agents, 670+ commits and 1,700+ tests that run in under a minute</li>
+                        </ul>
+                        <div class="tags">
+                            <span class="tag">vLLM</span>
+                            <span class="tag">GPU Inference</span>
+                            <span class="tag">Qwen</span>
+                            <span class="tag">AI Agents</span>
+                            <span class="tag">Evaluation</span>
+                            <span class="tag">Python</span>
+                        </div>
+                    </article>
+
+                    <article class="work-card reveal">
+                        <span class="work-kicker">My own product &middot; sim-racing telemetry</span>
+                        <h3>RaceIQ Live</h3>
+                        <p>A live overlay and post-session analysis for iRacing. iRacing only gives you the delta against your own best lap. RaceIQ lets you say &ldquo;show me where this driver is faster than me&rdquo;.</p>
+                        <ul class="work-points">
+                            <li>Turns 60 Hz telemetry from every car into laps, sectors and a continuous distance &rarr; time delta, against any reference lap you pick</li>
+                            <li>Lap times match iRacing's own within 2 ms. Tests replay real recorded sessions, not mocks</li>
+                            <li>A scheduled agent reviews every new recording on its own: replays it, lists what looks wrong, opens the issue and the fix</li>
+                            <li>Next up is Coach, an AI agent that reads your telemetry and tells you which corners cost you time</li>
+                            <li>How AI fits in the building: ~200 commits in three weeks with coding agents, kept honest by architecture rules a test enforces and real data as the test suite</li>
+                        </ul>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Telemetry</span>
+                            <span class="tag">AI Agents</span>
+                            <span class="tag">Tauri</span>
+                            <span class="tag">GitHub Actions</span>
+                        </div>
+                    </article>
+
+                    <article class="work-card reveal">
+                        <span class="work-kicker">My own product &middot; meeting copilot</span>
+                        <h3>Sotto</h3>
+                        <p>A desktop app that transcribes your meetings live, suggests what to answer and files each one with notes. It started life as Copiloto.</p>
+                        <ul class="work-points">
+                            <li>Speech runs locally with Whisper, ~0.4 s per chunk on GPU</li>
+                            <li>A small local model decides in ~0.2 s whether someone actually asked you something. Only then does a bigger model write the answer, so you pay when it matters</li>
+                            <li>Semantic search over past meetings: &ldquo;continuous integration&rdquo; finds the meeting where people said &ldquo;CI&rdquo;</li>
+                            <li>MCP both ways: a client with OAuth 2.1 to Gmail, Slack, Linear and more, asking before any write, and its own MCP server so Claude can query your meetings</li>
+                            <li>How AI fits in the building: built with coding agents, with Linux, Windows and macOS builds smoke-tested in CI</li>
+                        </ul>
+                        <div class="tags">
+                            <span class="tag">Whisper</span>
+                            <span class="tag">Local LLMs</span>
+                            <span class="tag">MCP</span>
+                            <span class="tag">Embeddings</span>
+                            <span class="tag">Python</span>
+                        </div>
+                    </article>
+
+                    <article class="work-card reveal">
+                        <span class="work-kicker">Retrieval-augmented generation</span>
+                        <h3>RAG FAQ Agent with Vertex AI</h3>
+                        <p>An intelligent FAQ system that combines semantic search over a knowledge base with natural language generation.</p>
+                        <ul class="work-points">
+                            <li>Retrieves relevant passages from indexed documents</li>
+                            <li>Generates coherent, context-aware answers with Vertex AI</li>
+                            <li>Grounds every answer in real data to reduce hallucinations</li>
+                        </ul>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Vertex AI</span>
+                            <span class="tag">LangChain</span>
+                            <span class="tag">Vector Search</span>
+                        </div>
+                        <a class="work-link" href="https://github.com/sreklaoui/portfolio/tree/master/rag-faq-agent-vertex-ai" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg>
+                            View on GitHub
+                        </a>
+                    </article>
+
+                    <article class="work-card reveal">
+                        <span class="work-kicker">Conversational AI</span>
+                        <h3>RAG LLM CV &mdash; Conversational Assistant</h3>
+                        <p>A conversational assistant that turns a static CV into an interactive experience answerable in natural language.</p>
+                        <ul class="work-points">
+                            <li>Answers specific questions about skills, experience and projects</li>
+                            <li>Adds context that does not fit in a traditional CV</li>
+                            <li>Uses embeddings and vector search behind a Streamlit chat interface</li>
+                        </ul>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">LangChain</span>
+                            <span class="tag">Streamlit</span>
+                            <span class="tag">Vertex AI</span>
+                        </div>
+                        <a class="work-link" href="https://github.com/sreklaoui/rag-llm-cv" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg>
+                            View on GitHub
+                        </a>
+                    </article>
+
+                    <article class="work-card reveal">
+                        <span class="work-kicker">Master&rsquo;s in AI &middot; Azure</span>
+                        <h3>ML deployment on Azure</h3>
+                        <p>Built during the Master&rsquo;s in Artificial Intelligence at UNIR.</p>
+                        <ul class="work-points">
+                            <li>Packaged the work as a Docker image and pushed it to Azure Container Registry</li>
+                            <li>Deployed the container on Azure straight from that registry</li>
+                            <li>Deployed a machine learning model on Azure</li>
+                        </ul>
+                        <div class="tags">
+                            <span class="tag">Azure</span>
+                            <span class="tag">Azure Container Registry</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Machine Learning</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- ================= Education ================= -->
         <section class="section section-alt" id="education">
             <div class="wrap">
@@ -964,6 +961,7 @@
                         <div class="chips">
                             <span class="chip">Google Cloud</span>
                             <span class="chip">AWS</span>
+                            <span class="chip">Azure</span>
                             <span class="chip">Cloud Run</span>
                             <span class="chip">Pub/Sub</span>
                             <span class="chip">Kafka</span>

@@ -138,21 +138,21 @@
       "tech": "Python, Whisper, Qwen3 4B (local), OpenRouter, MCP, Embeddings, GitHub Actions"
     },
     {
-      "name": "Activity Generator Service",
-      "description": "Learning activities for an education platform, written by an LLM from a topic or a source document, or pulled out of a printed PDF and converted. Queue-based batches with progress and cancellation, a versioned prompt catalogue per activity template and cognitive phase, schema-validated output, multimodal PDF chunking, cost estimated per batch and tracing on every LLM call.",
-      "tech": "LLMs, Structured Outputs, Prompt Engineering, Evaluation, LangChain, LangGraph, NestJS, PostgreSQL, Redis"
-    },
-    {
       "name": "RAG FAQ Agent on Vertex AI",
       "description": "Semantic search over an indexed knowledge base plus LLM generation, so every answer is grounded in real data.",
       "tech": "Python, Vertex AI, LangChain, Vector Search"
+    },
+    {
+      "name": "ML deployment on Azure (Master's in AI)",
+      "description": "Built during the Master's in AI at UNIR: packaged the work as a Docker image, pushed it to Azure Container Registry and deployed it on Azure from there, and deployed a machine learning model on Azure.",
+      "tech": "Azure, Azure Container Registry, Docker, Machine Learning"
     }
   ],
   "skills": {
     "AI & ML": "LLMs, Structured Outputs, Tool Calling, RAG, AI Agents, MCP, Evaluation, XGBoost, NLP, Fine-tuning, Hugging Face, Embeddings, Vector Search, vLLM, Ollama, Whisper, LangChain, LangGraph, Vertex AI",
     "Building with AI": "Coding agents (Claude Code), agent skills and instructions, evals for prompts and skills, architecture tests as guardrails, spec-first development",
     "Engineering": "Python, Go, PHP, TypeScript, SQL, Microservices, Event-Driven Systems, DDD, Hexagonal Architecture, TDD, Observability",
-    "Cloud & Data": "Google Cloud, AWS, Cloud Run, Pub/Sub, Kafka, Docker, Kubernetes, GitHub Actions, PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, OpenTelemetry"
+    "Cloud & Data": "Google Cloud, AWS, Azure (Container Registry, ML deployment), Cloud Run, Pub/Sub, Kafka, Docker, Kubernetes, GitHub Actions, PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, OpenTelemetry"
   },
   "education": [
     {
